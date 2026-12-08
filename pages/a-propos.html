@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos | Léo Breuille</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav container">
+      <a href="../index.html" class="logo">Léo<span>.</span>Breuille</a>
+      <button class="burger" aria-label="Ouvrir le menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="entreprise.html">Entreprise</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="veille.html">Veille</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>À propos de moi</h1>
+      <p>Qui je suis, mon parcours et ce que je recherche.</p>
+    </div>
+
+    <section>
+      <h2>Présentation</h2>
+      <div class="grid about-grid">
+        <div class="card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center;">
+          <!-- Remplace par : <img src="../assets/img/profil.jpg" alt="Photo de Léo Breuille" style="border-radius: 12px;"> -->
+          <span class="todo">Photo</span>
+        </div>
+        <div>
+          <p>
+            Je m'appelle Léo Breuille. Je suis étudiant en BTS SIO (Services Informatiques aux Organisations)
+            à l'Efrei, en alternance au sein du Groupe Pasteur Mutualité, où j'occupe un poste de
+            technicien poste de travail.
+          </p>
+          <p style="margin-top: 1rem;">
+            <span class="todo">Ce qui t'a amené à l'informatique, ce qui te plaît dans ton métier, tes qualités…</span>
+          </p>
+          <p style="margin-top: 1rem;">
+            <strong style="color: var(--text);">Objectif :</strong>
+            <span class="todo">poursuite d'études / métier visé après le BTS</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="date"><span class="todo">20XX – 20XX</span></p>
+          <h3>BTS SIO, option <span class="todo">SISR ?</span></h3>
+          <p>Efrei, en alternance au sein du Groupe Pasteur Mutualité (<a href="entreprise.html">voir l'entreprise</a>).</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date"><span class="todo">20XX</span></p>
+          <h3><span class="todo">Baccalauréat …</span></h3>
+          <p><span class="todo">Lycée, ville</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Centres d'intérêt</h2>
+      <div class="badges">
+        <span class="badge todo">Intérêt 1</span>
+        <span class="badge todo">Intérêt 2</span>
+        <span class="badge todo">Intérêt 3</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>CV</h2>
+      <p>Mon CV est disponible au format PDF.</p>
+      <div class="btns" style="margin-top: 1rem;">
+        <a href="../assets/docs/CV-Leo-Breuille.pdf" class="btn btn-primary" download>Télécharger mon CV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Léo Breuille · Portfolio BTS SIO · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

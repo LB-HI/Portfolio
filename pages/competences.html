@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compétences | Léo Breuille</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav container">
+      <a href="../index.html" class="logo">Léo<span>.</span>Breuille</a>
+      <button class="burger" aria-label="Ouvrir le menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="entreprise.html">Entreprise</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="veille.html">Veille</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Compétences</h1>
+      <p>Compétences techniques et tableau de synthèse du BTS SIO.</p>
+    </div>
+
+    <section>
+      <h2>Compétences techniques</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Systèmes</h3>
+          <div class="badges">
+            <span class="badge">Windows 10/11</span>
+            <span class="badge">Windows Server</span>
+            <span class="badge">Active Directory</span>
+            <span class="badge">Linux</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Réseau</h3>
+          <div class="badges">
+            <span class="badge">TCP/IP</span>
+            <span class="badge">VLAN</span>
+            <span class="badge">Cisco Packet Tracer</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Virtualisation et outils</h3>
+          <div class="badges">
+            <span class="badge">VirtualBox</span>
+            <span class="badge">GLPI</span>
+            <span class="badge todo">À compléter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tableau de synthèse (épreuve E5)</h2>
+      <p style="margin-bottom: 1rem;">
+        Les compétences du bloc 1 mobilisées dans chaque projet.
+        <span class="todo">Tu pourras aussi y mettre le lien vers le tableau officiel en PDF.</span>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Projet</th>
+              <th>Gérer le patrimoine informatique</th>
+              <th>Répondre aux incidents et demandes</th>
+              <th>Développer la présence en ligne</th>
+              <th>Travailler en mode projet</th>
+              <th>Mettre à disposition un service</th>
+              <th>Organiser son développement professionnel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Projet 1</td>
+              <td class="ok">✔</td><td class="ok">✔</td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>Projet 2</td>
+              <td></td><td></td><td></td><td class="ok">✔</td><td class="ok">✔</td><td></td>
+            </tr>
+            <tr>
+              <td>Portfolio et veille</td>
+              <td></td><td></td><td class="ok">✔</td><td></td><td></td><td class="ok">✔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Léo Breuille · Portfolio BTS SIO · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
