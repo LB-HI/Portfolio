@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livrable 2 · Maquette de la page d'accueil | Léo Breuille</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #0b0710; --bg-alt: #150d1f; --card: #1a1026; --border: #3b2352;
+      --text: #f3e8ff; --muted: #b8a3cc; --violet: #a855f7; --rose: #ec4899;
+      --gradient: linear-gradient(135deg, #a855f7, #ec4899);
+      --g1: #e5e5e5; --g2: #cfcfcf; --g3: #a3a3a3; --g4: #6b6b6b;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--violet); }
+    .wrap { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* En-tête du livrable */
+    .doc-head { padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .tag { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .1em; padding: .3rem .8rem;
+      border-radius: 999px; background: rgba(168,85,247,.15); color: #d8b4fe; border: 1px solid rgba(236,72,153,.3); }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 1rem 0 .5rem; }
+    h1 span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .doc-head p { color: var(--muted); }
+    .steps { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .steps a { text-decoration: none; padding: .5rem 1rem; border-radius: 8px; border: 1px solid var(--border); color: var(--text); }
+    .steps a:hover { border-color: var(--rose); }
+
+    section.part { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.7rem; margin-bottom: .4rem; }
+    h2 .num { color: var(--rose); margin-right: .4rem; }
+    .intro { color: var(--muted); margin-bottom: 2rem; max-width: 760px; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 1rem; }
+
+    /* ===== 1. Inspiration ===== */
+    .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; }
+    .box p, .box li { color: var(--muted); font-size: .95rem; }
+    .box ul { margin-left: 1.1rem; }
+    .swatches { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .sw { width: 120px; }
+    .sw div { height: 70px; border-radius: 10px; border: 1px solid var(--border); }
+    .sw b { display: block; font-size: .85rem; margin-top: .4rem; }
+    .sw code { font-size: .8rem; color: var(--muted); }
+    .font-demo { font-size: 1.6rem; font-weight: 700; }
+    .font-mono { font-family: Consolas, monospace; color: var(--rose); }
+
+    /* ===== Cadres d'écran ===== */
+    .screens { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+    .screen-label { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
+    .browser { flex: 1 1 620px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .browser .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #2a2a2a; }
+    .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #555; display: block; }
+    .browser .bar span { margin-left: 12px; font-size: .7rem; color: #aaa; background: #1c1c1c; padding: 2px 10px; border-radius: 4px; }
+    .phone { flex: 0 0 260px; border-radius: 28px; overflow: hidden; border: 8px solid #2a2a2a; }
+
+    /* ===== 2. Wireframe (niveaux de gris) ===== */
+    .wf { background: #fff; color: #333; font-size: 11px; }
+    .wf .hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 2px solid var(--g2); }
+    .wf .logo { width: 90px; height: 14px; background: var(--g4); border-radius: 3px; }
+    .wf .nav { display: flex; gap: 8px; }
+    .wf .nav i { width: 42px; height: 8px; background: var(--g3); border-radius: 3px; display: block; }
+    .wf .burger { width: 20px; height: 14px; border-top: 3px solid var(--g4); border-bottom: 3px solid var(--g4); position: relative; }
+    .wf .burger::after { content: ""; position: absolute; left: 0; right: 0; top: 2.5px; height: 3px; background: var(--g4); }
+    .wf .hero { display: flex; gap: 20px; align-items: center; padding: 34px 18px; border-bottom: 2px dashed var(--g2); }
+    .wf .hero-txt { flex: 1; }
+    .wf .line { height: 9px; background: var(--g2); border-radius: 3px; margin: 7px 0; }
+    .wf .line.big { height: 22px; background: var(--g4); width: 65%; }
+    .wf .line.mid { height: 13px; background: var(--g3); width: 80%; }
+    .wf .btn { display: inline-block; width: 100px; height: 26px; border: 2px solid var(--g4); border-radius: 5px; margin: 10px 8px 0 0; }
+    .wf .btn.full { background: var(--g4); }
+    .wf .img { width: 150px; height: 150px; border: 2px solid var(--g3); background:
+      linear-gradient(45deg, transparent 49%, var(--g3) 49%, var(--g3) 51%, transparent 51%),
+      linear-gradient(-45deg, transparent 49%, var(--g3) 49%, var(--g3) 51%, transparent 51%); border-radius: 50%; }
+    .wf .sec { padding: 20px 18px; border-bottom: 2px dashed var(--g2); }
+    .wf .sec-title { width: 120px; height: 14px; background: var(--g4); border-radius: 3px; margin-bottom: 12px; }
+    .wf .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .wf .card { border: 2px solid var(--g2); border-radius: 6px; padding: 10px; }
+    .wf .card .thumb { height: 50px; background: var(--g1); margin-bottom: 6px; border-radius: 4px; }
+    .wf .ft { padding: 14px; text-align: center; }
+    .wf .ft .line { width: 50%; margin: 0 auto; }
+    .wf .note { font-size: 10px; color: #888; font-style: italic; margin-bottom: 4px; }
+    .phone .wf .hero { flex-direction: column-reverse; text-align: left; padding: 22px 14px; }
+    .phone .wf .img { width: 90px; height: 90px; align-self: flex-start; }
+    .phone .wf .cards { grid-template-columns: 1fr; }
+
+    /* ===== 3. Maquette (couleurs finales) ===== */
+    .mk { background: var(--bg); color: var(--text); font-size: 12px; }
+    .mk .hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--border); }
+    .mk .logo { font-weight: 700; font-size: 14px; }
+    .mk .logo span { color: var(--rose); }
+    .mk .nav { display: flex; gap: 12px; color: var(--muted); font-size: 11px; }
+    .mk .nav .on { color: var(--violet); }
+    .mk .burger { font-size: 18px; }
+    .mk .hero { display: flex; gap: 24px; align-items: center; padding: 40px 20px;
+      background: radial-gradient(circle at 85% 20%, rgba(236,72,153,.2), transparent 40%),
+                  radial-gradient(circle at 10% 80%, rgba(168,85,247,.25), transparent 45%); }
+    .mk .hero-txt { flex: 1; }
+    .mk .hello { font-family: Consolas, monospace; color: var(--rose); font-size: 11px; }
+    .mk .name { font-size: 30px; font-weight: 800; line-height: 1.1; margin: 4px 0; }
+    .mk .name span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .mk .role { font-weight: 600; color: var(--muted); font-size: 14px; }
+    .mk .desc { color: var(--muted); margin: 10px 0 14px; max-width: 420px; }
+    .mk .btn { display: inline-block; padding: 7px 14px; border-radius: 6px; font-weight: 600; font-size: 11px; margin-right: 6px; border: 2px solid var(--violet); color: var(--violet); }
+    .mk .btn.full { background: var(--gradient); border-color: transparent; color: #fff; }
+    .mk .avatar { width: 150px; height: 150px; border-radius: 50%; padding: 4px; background: var(--gradient); flex-shrink: 0; }
+    .mk .avatar div { width: 100%; height: 100%; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center;
+      font-size: 42px; font-weight: 800; color: #d8b4fe; }
+    .mk .sec { padding: 22px 20px; }
+    .mk .sec.alt { background: var(--bg-alt); }
+    .mk .sec h4 { font-size: 15px; margin-bottom: 12px; }
+    .mk .sec h4::after { content: ""; display: block; width: 30px; height: 3px; background: var(--gradient); margin-top: 4px; border-radius: 2px; }
+    .mk .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mk .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .mk .card .meta { color: var(--rose); font-size: 10px; }
+    .mk .card b { display: block; font-size: 12px; }
+    .mk .card p { color: var(--muted); font-size: 10px; }
+    .mk .card .thumb { height: 50px; border-radius: 5px; margin-bottom: 6px; background: linear-gradient(135deg, rgba(168,85,247,.35), rgba(236,72,153,.3)); }
+    .mk .badges { margin-top: 6px; }
+    .mk .badge { display: inline-block; font-size: 9px; padding: 1px 6px; border-radius: 999px; background: rgba(168,85,247,.15); color: #d8b4fe; border: 1px solid rgba(236,72,153,.3); margin: 2px 2px 0 0; }
+    .mk .ft { border-top: 1px solid var(--border); padding: 12px; text-align: center; color: var(--muted); font-size: 10px; }
+    .phone .mk .hero { flex-direction: column-reverse; align-items: flex-start; padding: 24px 14px; }
+    .phone .mk .avatar { width: 90px; height: 90px; }
+    .phone .mk .avatar div { font-size: 26px; }
+    .phone .mk .name { font-size: 24px; }
+    .phone .mk .cards { grid-template-columns: 1fr; }
+
+    /* Annotations */
+    .annot { margin-top: 1.5rem; }
+    .annot li { color: var(--muted); margin: .4rem 0 .4rem 1.2rem; }
+    .annot b { color: var(--text); }
+    footer { padding: 2rem 0; text-align: center; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="doc-head">
+    <div class="wrap">
+      <span class="tag">LIVRABLE 2</span>
+      <h1>Maquette de la page d'accueil de mon <span>portfolio</span></h1>
+      <p>Léo Breuille · BTS SIO · Efrei. Démarche en trois étapes : inspiration → wireframe → maquette.</p>
+      <nav class="steps">
+        <a href="#inspiration">1. Inspiration</a>
+        <a href="#wireframe">2. Wireframe</a>
+        <a href="#maquette">3. Maquette</a>
+        <a href="../index.html">→ Voir le site réalisé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ===================== 1. INSPIRATION ===================== -->
+    <section class="part" id="inspiration">
+      <h2><span class="num">01</span>Recherche d'inspiration</h2>
+      <p class="intro">
+        J'ai observé des portfolios de développeurs et de techniciens informatiques pour repérer ce qui
+        fonctionne : une présentation claire dès l'arrivée, peu de texte, un style « tech » sombre et des accès
+        directs aux projets et au contact.
+      </p>
+
+      <div class="grid">
+        <div class="box">
+          <h3 style="margin-top:0">Sources consultées</h3>
+          <ul>
+            <li><a href="https://dribbble.com/search/developer-portfolio" target="_blank" rel="noopener">Dribbble</a> : maquettes de portfolios</li>
+            <li><a href="https://www.behance.net/search/projects?search=portfolio%20developer" target="_blank" rel="noopener">Behance</a> : projets de designers</li>
+            <li><a href="https://www.awwwards.com/websites/portfolio/" target="_blank" rel="noopener">Awwwards</a> : sites primés</li>
+            <li><a href="https://github.com/topics/portfolio-website" target="_blank" rel="noopener">GitHub</a> : portfolios d'étudiants en informatique</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0">Ce que je retiens</h3>
+          <ul>
+            <li>Nom + métier visibles immédiatement</li>
+            <li>Thème sombre, ambiance « terminal »</li>
+            <li>Deux boutons d'action clairs</li>
+            <li>Cartes pour résumer le parcours</li>
+            <li>Site lisible sur téléphone</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0">Ce que j'évite</h3>
+          <ul>
+            <li>Animations lourdes qui ralentissent</li>
+            <li>Trop de texte sur l'accueil</li>
+            <li>Couleurs trop nombreuses</li>
+            <li>Barres de « niveau » en % peu crédibles</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Palette de couleurs</h3>
+      <div class="swatches">
+        <div class="sw"><div style="background:#0b0710"></div><b>Noir</b><code>#0B0710</code></div>
+        <div class="sw"><div style="background:#1a1026"></div><b>Violet nuit</b><code>#1A1026</code></div>
+        <div class="sw"><div style="background:#a855f7"></div><b>Violet</b><code>#A855F7</code></div>
+        <div class="sw"><div style="background:#ec4899"></div><b>Rose</b><code>#EC4899</code></div>
+        <div class="sw"><div style="background:#f3e8ff"></div><b>Texte</b><code>#F3E8FF</code></div>
+        <div class="sw"><div style="background:var(--gradient)"></div><b>Dégradé</b><code>violet → rose</code></div>
+      </div>
+
+      <h3>Typographies</h3>
+      <div class="grid">
+        <div class="box">
+          <p>Titres et textes</p>
+          <div class="font-demo">Segoe UI · Léo Breuille</div>
+        </div>
+        <div class="box">
+          <p>Touche « technique »</p>
+          <div class="font-demo font-mono">&gt; Consolas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. WIREFRAME ===================== -->
+    <section class="part" id="wireframe">
+      <h2><span class="num">02</span>Wireframe</h2>
+      <p class="intro">
+        Structure de la page d'accueil, sans couleurs ni contenu définitif : on place les blocs et on fixe
+        la hiérarchie de l'information. Version ordinateur et version mobile.
+      </p>
+
+      <div class="screens">
+        <div style="flex: 1 1 620px;">
+          <p class="screen-label">Ordinateur</p>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>portfolio · accueil</span></div>
+            <div class="wf">
+              <div class="hd">
+                <div class="logo"></div>
+                <div class="nav"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="hero">
+                <div class="hero-txt">
+                  <div class="note">accroche</div>
+                  <div class="line" style="width:25%"></div>
+                  <div class="line big"></div>
+                  <div class="line mid"></div>
+                  <div class="line" style="width:90%"></div>
+                  <div class="line" style="width:75%"></div>
+                  <div class="btn full"></div><div class="btn"></div>
+                </div>
+                <div class="img"></div>
+              </div>
+              <div class="sec">
+                <div class="sec-title"></div>
+                <div class="cards">
+                  <div class="card"><div class="line" style="width:40%"></div><div class="line mid"></div><div class="line"></div></div>
+                  <div class="card"><div class="line" style="width:40%"></div><div class="line mid"></div><div class="line"></div></div>
+                  <div class="card"><div class="line" style="width:40%"></div><div class="line mid"></div><div class="line"></div></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="sec-title"></div>
+                <div class="cards">
+                  <div class="card"><div class="thumb"></div><div class="line mid"></div><div class="line"></div></div>
+                  <div class="card"><div class="thumb"></div><div class="line mid"></div><div class="line"></div></div>
+                  <div class="card"><div class="thumb"></div><div class="line mid"></div><div class="line"></div></div>
+                </div>
+              </div>
+              <div class="ft"><div class="line"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="screen-label">Mobile</p>
+          <div class="phone">
+            <div class="wf">
+              <div class="hd"><div class="logo"></div><div class="burger"></div></div>
+              <div class="hero">
+                <div class="hero-txt">
+                  <div class="line" style="width:40%"></div>
+                  <div class="line big" style="width:85%"></div>
+                  <div class="line mid"></div>
+                  <div class="line"></div><div class="line" style="width:80%"></div>
+                  <div class="btn full"></div><div class="btn"></div>
+                </div>
+                <div class="img"></div>
+              </div>
+              <div class="sec">
+                <div class="sec-title"></div>
+                <div class="cards">
+                  <div class="card"><div class="line mid"></div><div class="line"></div></div>
+                  <div class="card"><div class="line mid"></div><div class="line"></div></div>
+                </div>
+              </div>
+              <div class="ft"><div class="line"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="annot">
+        <li><b>En-tête fixe</b> : logo à gauche, menu des 7 pages à droite (menu ☰ sur mobile).</li>
+        <li><b>Bloc d'accueil</b> : accroche, nom, métier, courte présentation, 2 boutons (projets / contact) et photo.</li>
+        <li><b>« En bref »</b> : 3 cartes (formation, alternance, objectif).</li>
+        <li><b>Projets récents</b> : 3 cartes avec aperçu, renvoyant vers la page Projets.</li>
+        <li><b>Pied de page</b> : copyright, mentions légales, confidentialité.</li>
+      </ol>
+    </section>
+
+    <!-- ===================== 3. MAQUETTE ===================== -->
+    <section class="part" id="maquette">
+      <h2><span class="num">03</span>Maquette</h2>
+      <p class="intro">
+        Le wireframe habillé avec la charte graphique : fond noir, accents violet et rose, dégradé sur le nom
+        et le bouton principal, vrais contenus.
+      </p>
+
+      <div class="screens">
+        <div style="flex: 1 1 620px;">
+          <p class="screen-label">Ordinateur</p>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>lb-hi.github.io/Portfolio</span></div>
+            <div class="mk">
+              <div class="hd">
+                <div class="logo">Léo<span>.</span>Breuille</div>
+                <div class="nav"><span class="on">Accueil</span><span>À propos</span><span>Entreprise</span><span>Compétences</span><span>Projets</span><span>Veille</span><span>Contact</span></div>
+              </div>
+              <div class="hero">
+                <div class="hero-txt">
+                  <div class="hello">&gt; Bonjour, je suis</div>
+                  <div class="name">Léo <span>Breuille</span></div>
+                  <div class="role">Étudiant en BTS SIO · Technicien poste de travail en alternance</div>
+                  <p class="desc">Je prépare un BTS SIO à l'Efrei, en alternance au sein du Groupe Pasteur Mutualité,
+                    où je travaille comme technicien poste de travail.</p>
+                  <span class="btn full">Voir mes projets</span><span class="btn">Me contacter</span>
+                </div>
+                <div class="avatar"><div>LB</div></div>
+              </div>
+              <div class="sec alt">
+                <h4>En bref</h4>
+                <div class="cards">
+                  <div class="card"><div class="meta">Formation</div><b>BTS SIO</b><p>Efrei</p></div>
+                  <div class="card"><div class="meta">Alternance</div><b>Groupe Pasteur Mutualité</b><p>Technicien poste de travail</p></div>
+                  <div class="card"><div class="meta">Objectif</div><b>Poursuite d'études</b><p>Systèmes et réseaux</p></div>
+                </div>
+              </div>
+              <div class="sec">
+                <h4>Projets récents</h4>
+                <div class="cards">
+                  <div class="card"><div class="thumb"></div><b>Déploiement de postes</b><div class="badges"><span class="badge">Windows 11</span><span class="badge">AD</span></div></div>
+                  <div class="card"><div class="thumb"></div><b>Gestion de parc</b><div class="badges"><span class="badge">GLPI</span></div></div>
+                  <div class="card"><div class="thumb"></div><b>Maquette réseau</b><div class="badges"><span class="badge">Packet Tracer</span></div></div>
+                </div>
+              </div>
+              <div class="ft">© 2026 Léo Breuille · Mentions légales · Confidentialité</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="screen-label">Mobile</p>
+          <div class="phone">
+            <div class="mk">
+              <div class="hd"><div class="logo">Léo<span>.</span>Breuille</div><div class="burger">☰</div></div>
+              <div class="hero">
+                <div class="hero-txt">
+                  <div class="hello">&gt; Bonjour, je suis</div>
+                  <div class="name">Léo <span>Breuille</span></div>
+                  <div class="role" style="font-size:12px">BTS SIO · Technicien poste de travail</div>
+                  <p class="desc">En alternance au sein du Groupe Pasteur Mutualité.</p>
+                  <span class="btn full">Mes projets</span><span class="btn">Contact</span>
+                </div>
+                <div class="avatar"><div>LB</div></div>
+              </div>
+              <div class="sec alt">
+                <h4>En bref</h4>
+                <div class="cards">
+                  <div class="card"><div class="meta">Formation</div><b>BTS SIO · Efrei</b></div>
+                  <div class="card"><div class="meta">Alternance</div><b>Groupe Pasteur Mutualité</b></div>
+                </div>
+              </div>
+              <div class="ft">© 2026 Léo Breuille</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="annot">
+        <li><b>Dégradé violet → rose</b> réservé aux éléments importants : nom, bouton principal, soulignement des titres.</li>
+        <li><b>Contraste</b> : texte clair sur fond noir pour rester lisible.</li>
+        <li><b>Photo</b> entourée d'un anneau en dégradé (initiales en attendant la vraie photo).</li>
+        <li><b>Responsive</b> : sur mobile, la photo passe au-dessus du texte et les cartes s'empilent.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Léo Breuille · BTS SIO · Livrable 2</footer>
+</body>
+</html>
