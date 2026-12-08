@@ -188,6 +188,32 @@ header {
 
 .about-grid { grid-template-columns: minmax(180px, 240px) 1fr; align-items: start; }
 
+/* Page Réalisations : chiffres de synthèse (flexbox) et cartes détaillées */
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem 0 0; }
+.stat {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.stat strong {
+  font-size: 1.6rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat span { color: var(--muted); font-size: var(--fs-small); }
+.real { display: flex; flex-direction: column; }
+.real ul { margin: .8rem 0 0 1.1rem; color: var(--muted); font-size: .95rem; }
+.real li::marker { color: var(--accent-2); }
+.real .detail { margin-top: .8rem; }
+.real .badges { margin-top: auto; padding-top: 1rem; }   /* badges alignés en bas */
+.cta { padding-top: 0; }
+
 
 /* ===== 8. Badges, frise, tableau ===== */
 .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }

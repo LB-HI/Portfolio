@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projets | Léo Breuille</title>
+  <title>Réalisations professionnelles | Léo Breuille</title>
+  <meta name="description" content="Réalisations professionnelles de Léo Breuille, technicien poste de travail en alternance au Groupe Pasteur Mutualité.">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
   <header>
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Menu principal">
       <a href="../index.html" class="logo">Léo<span>.</span>Breuille</a>
       <button class="burger" aria-label="Ouvrir le menu">☰</button>
       <ul class="nav-links">
@@ -16,7 +17,7 @@
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="entreprise.html">Entreprise</a></li>
         <li><a href="competences.html">Compétences</a></li>
-        <li><a href="projets.html">Projets</a></li>
+        <li><a href="projets.html" aria-current="page">Projets</a></li>
         <li><a href="veille.html">Veille</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -25,43 +26,154 @@
 
   <main class="container">
     <div class="page-title">
-      <h1>Mes projets</h1>
-      <p>Projets menés en entreprise et en formation.</p>
+      <h1>Réalisations professionnelles</h1>
+      <p>Les missions que j'ai menées en alternance au Groupe Pasteur Mutualité, en tant que technicien
+        poste de travail, et à l'Efrei dans le cadre du BTS SIO.</p>
     </div>
 
-    <section>
-      <h2>En entreprise</h2>
+    <!-- Chiffres de synthèse -->
+    <section class="stats" aria-label="Synthèse">
+      <div class="stat"><strong>8</strong><span>réalisations en entreprise</span></div>
+      <div class="stat"><strong>1</strong><span>projet en formation</span></div>
+      <div class="stat"><strong>Windows · Apple</strong><span>environnements gérés</span></div>
+    </section>
+
+    <!-- ===================== EN ENTREPRISE ===================== -->
+    <section aria-labelledby="titre-entreprise">
+      <h2 id="titre-entreprise">En entreprise · Groupe Pasteur Mutualité</h2>
       <div class="grid">
-        <article class="card">
-          <p class="meta">Groupe Pasteur Mutualité</p>
-          <h3><span class="todo">Titre du projet 1</span></h3>
-          <p>Contexte, ce que j'ai fait, résultat obtenu.</p>
-          <div class="badges"><span class="badge">Outil 1</span><span class="badge">Outil 2</span></div>
+
+        <article class="card real">
+          <p class="meta">Poste de travail</p>
+          <h3>Déploiement de postes</h3>
+          <p>Préparation et mise en service de postes de travail pour les collaborateurs.</p>
+          <ul>
+            <li>Installation et configuration de Windows</li>
+            <li>Installation des logiciels métier</li>
+            <li>Livraison du poste et prise en main avec l'utilisateur</li>
+          </ul>
+          <p class="detail"><span class="todo">À préciser : méthode (image / master, Intune…), nombre de postes</span></p>
+          <div class="badges"><span class="badge">Windows</span><span class="badge">Active Directory</span></div>
         </article>
-        <article class="card">
-          <p class="meta">Groupe Pasteur Mutualité</p>
-          <h3><span class="todo">Titre du projet 2</span></h3>
-          <p>Contexte, ce que j'ai fait, résultat obtenu.</p>
-          <div class="badges"><span class="badge">Outil 1</span></div>
+
+        <article class="card real">
+          <p class="meta">Assistance</p>
+          <h3>Support utilisateurs et gestion des tickets</h3>
+          <p>Prise en charge des demandes et incidents des collaborateurs.</p>
+          <ul>
+            <li>Diagnostic et résolution des incidents</li>
+            <li>Suivi et clôture des tickets</li>
+            <li>Escalade vers le niveau supérieur si besoin</li>
+          </ul>
+          <p class="detail"><span class="todo">À préciser : outil de ticketing, niveau de support (N1 / N2)</span></p>
+          <div class="badges"><span class="badge">Ticketing</span><span class="badge">Support N1/N2</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Identités et accès</p>
+          <h3>Gestion des comptes Active Directory</h3>
+          <p>Administration des comptes utilisateurs de l'entreprise.</p>
+          <ul>
+            <li>Création et modification de comptes</li>
+            <li>Réinitialisation des mots de passe</li>
+            <li>Gestion des groupes et des droits d'accès</li>
+          </ul>
+          <div class="badges"><span class="badge">Active Directory</span><span class="badge">Windows Server</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Patrimoine informatique</p>
+          <h3>Gestion du parc informatique</h3>
+          <p>Suivi du matériel informatique tout au long de son cycle de vie.</p>
+          <ul>
+            <li>Inventaire et mise à jour des fiches matériel</li>
+            <li>Attribution et récupération du matériel</li>
+            <li>Préparation des renouvellements</li>
+          </ul>
+          <p class="detail"><span class="todo">À préciser : outil d'inventaire, taille du parc</span></p>
+          <div class="badges"><span class="badge">Inventaire</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Environnement Apple</p>
+          <h3>Gestion de l'environnement Apple</h3>
+          <p>Prise en charge des postes et appareils Apple de l'entreprise.</p>
+          <ul>
+            <li>Configuration de Mac pour les utilisateurs</li>
+            <li>Gestion des iPhone / iPad professionnels</li>
+            <li>Support des utilisateurs Apple</li>
+          </ul>
+          <p class="detail"><span class="todo">À préciser : outil de gestion (Intune, Jamf, Apple Business Manager…)</span></p>
+          <div class="badges"><span class="badge">macOS</span><span class="badge">iOS / iPadOS</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Projet</p>
+          <h3>Migration Windows 11 et Microsoft 365</h3>
+          <p>Participation à la mise à niveau des postes et des outils bureautiques.</p>
+          <ul>
+            <li>Passage des postes vers Windows 11</li>
+            <li>Mise en place de Microsoft 365</li>
+            <li>Accompagnement des utilisateurs</li>
+          </ul>
+          <div class="badges"><span class="badge">Windows 11</span><span class="badge">Microsoft 365</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Périphériques</p>
+          <h3>Imprimantes et périphériques</h3>
+          <p>Installation et dépannage du matériel connecté aux postes.</p>
+          <ul>
+            <li>Installation et configuration d'imprimantes</li>
+            <li>Écrans, stations d'accueil, accessoires</li>
+            <li>Résolution des pannes</li>
+          </ul>
+          <div class="badges"><span class="badge">Imprimantes</span><span class="badge">Périphériques</span></div>
+        </article>
+
+        <article class="card real">
+          <p class="meta">Mobilité</p>
+          <h3>Gestion des mobiles avec Intune</h3>
+          <p>Configuration des smartphones et tablettes professionnels.</p>
+          <ul>
+            <li>Enrôlement des appareils dans Intune</li>
+            <li>Application des configurations de l'entreprise</li>
+            <li>Remise de l'appareil à l'utilisateur</li>
+          </ul>
+          <div class="badges"><span class="badge">Microsoft Intune</span><span class="badge">MDM</span></div>
         </article>
       </div>
     </section>
 
-    <section>
-      <h2>En formation</h2>
+    <!-- ===================== EN FORMATION ===================== -->
+    <section aria-labelledby="titre-formation">
+      <h2 id="titre-formation">En formation · Efrei</h2>
       <div class="grid">
-        <article class="card">
-          <p class="meta">Efrei</p>
-          <h3><span class="todo">Titre du projet (ex. : maquette réseau Packet Tracer)</span></h3>
-          <p>Contexte, ce que j'ai fait, résultat obtenu.</p>
-          <div class="badges"><span class="badge">Cisco Packet Tracer</span></div>
+        <article class="card real">
+          <p class="meta">BTS SIO</p>
+          <h3>Projet réseau</h3>
+          <p>Conception et mise en place d'une infrastructure réseau dans le cadre de la formation.</p>
+          <ul>
+            <li>Maquette réseau sur Cisco Packet Tracer</li>
+            <li>Configuration de VLAN</li>
+            <li>Serveurs virtualisés sous VirtualBox</li>
+          </ul>
+          <p class="detail"><span class="todo">À préciser : sujet du projet, services installés</span></p>
+          <div class="badges"><span class="badge">Packet Tracer</span><span class="badge">VLAN</span><span class="badge">VirtualBox</span></div>
         </article>
       </div>
+    </section>
+
+    <section class="cta">
+      <p>Le lien entre ces réalisations et les compétences du BTS SIO est détaillé dans le
+        <a href="competences.html">tableau de synthèse</a>.</p>
     </section>
   </main>
 
   <footer>
-    <div class="container">© <span id="year"></span> Léo Breuille · Portfolio BTS SIO · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+    <div class="container"><p>© <span id="year"></span> Léo Breuille · Portfolio BTS SIO ·
+      <a href="mentions-legales.html">Mentions légales</a> ·
+      <a href="confidentialite.html">Confidentialité</a></p></div>
   </footer>
   <script src="../assets/js/main.js"></script>
 </body>
