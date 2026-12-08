@@ -8,12 +8,13 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- En-tête : logo + menu de navigation -->
   <header>
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Menu principal">
       <a href="index.html" class="logo">Léo<span>.</span>Breuille</a>
       <button class="burger" aria-label="Ouvrir le menu">☰</button>
       <ul class="nav-links">
-        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
         <li><a href="pages/a-propos.html">À propos</a></li>
         <li><a href="pages/entreprise.html">Entreprise</a></li>
         <li><a href="pages/competences.html">Compétences</a></li>
@@ -24,14 +25,14 @@
     </nav>
   </header>
 
+  <!-- Contenu principal de la page -->
   <main>
-    <section class="hero">
+    <!-- Présentation : contient le seul titre h1 de la page -->
+    <section class="hero" aria-labelledby="titre-principal">
       <div class="container">
         <p class="tag">&gt; Bonjour, je suis</p>
-        <h1>Léo <span>Breuille</span></h1>
-        <h1 style="font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--muted); margin-top: .5rem;">
-          Étudiant en BTS SIO · Technicien poste de travail en alternance
-        </h1>
+        <h1 id="titre-principal">Léo <span>Breuille</span></h1>
+        <p class="subtitle">Étudiant en BTS SIO · Technicien poste de travail en alternance</p>
         <p>
           Je prépare un BTS Services Informatiques aux Organisations à l'Efrei, en alternance
           au sein du Groupe Pasteur Mutualité, où je travaille comme technicien poste de travail.
@@ -44,32 +45,38 @@
       </div>
     </section>
 
-    <section style="background: var(--bg-alt);">
+    <!-- Résumé du parcours -->
+    <section class="section-alt" aria-labelledby="titre-en-bref">
       <div class="container">
-        <h2>En bref</h2>
+        <h2 id="titre-en-bref">En bref</h2>
         <div class="grid">
-          <div class="card">
+          <article class="card">
             <p class="meta">Formation</p>
             <h3>BTS SIO</h3>
             <p>Services Informatiques aux Organisations à l'Efrei.</p>
-          </div>
-          <div class="card">
+          </article>
+          <article class="card">
             <p class="meta">Alternance</p>
             <h3>Groupe Pasteur Mutualité</h3>
             <p>Technicien poste de travail : déploiement, support et maintenance du parc.</p>
-          </div>
-          <div class="card">
+          </article>
+          <article class="card">
             <p class="meta">Objectif</p>
             <h3><span class="todo">À compléter</span></h3>
             <p>Poursuite d'études, métier visé…</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Pied de page -->
   <footer>
-    <div class="container">© <span id="year"></span> Léo Breuille · Portfolio BTS SIO · <a href="pages/mentions-legales.html">Mentions légales</a> · <a href="pages/confidentialite.html">Confidentialité</a></div>
+    <div class="container">
+      <p>© <span id="year"></span> Léo Breuille · Portfolio BTS SIO ·
+        <a href="pages/mentions-legales.html">Mentions légales</a> ·
+        <a href="pages/confidentialite.html">Confidentialité</a></p>
+    </div>
   </footer>
   <script src="assets/js/main.js"></script>
 </body>
