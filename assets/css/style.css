@@ -246,6 +246,11 @@ th, td { border: 1px solid var(--border); padding: .7rem; text-align: left; }
 th { background: var(--bg-alt); color: var(--accent); }
 td.ok { text-align: center; color: var(--accent-2); font-weight: 700; }
 
+/* Page Entreprise : listes dans les cartes et mention de la source */
+.list { color: var(--muted); margin: .5rem 0 0 1.2rem; }
+.list li { margin: .25rem 0; }
+.source { margin-top: 1rem; font-size: var(--fs-small); font-style: italic; }
+
 /* Tableau de synthèse E5 : lignes = sous-compétences, colonnes = réalisations */
 .e5-intro { margin-bottom: 1rem; }
 .e5-actions { margin-bottom: 1.2rem; }
