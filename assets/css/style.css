@@ -246,6 +246,18 @@ th, td { border: 1px solid var(--border); padding: .7rem; text-align: left; }
 th { background: var(--bg-alt); color: var(--accent); }
 td.ok { text-align: center; color: var(--accent-2); font-weight: 700; }
 
+/* Tableau de synthèse E5 : lignes = sous-compétences, colonnes = réalisations */
+.e5-intro { margin-bottom: 1rem; }
+.e5-actions { margin-bottom: 1.2rem; }
+table.e5 { min-width: 900px; font-size: var(--fs-small); }
+.e5 th, .e5 td { padding: .45rem .5rem; }
+.e5 .e5-ref { min-width: 300px; vertical-align: bottom; color: var(--text); }
+.e5 .e5-real { width: 7%; vertical-align: bottom; text-align: center; font-size: .78rem; line-height: 1.25; }
+.e5 .e5-comp th { background: linear-gradient(90deg, rgba(168, 85, 247, .25), rgba(236, 72, 153, .12)); color: var(--text); font-size: .9rem; }
+.e5 .e5-sub { color: var(--muted); }
+.e5 .e5-sub b { color: var(--accent-2); margin-right: .3rem; }
+.e5 tbody tr:not(.e5-comp):hover td { background: rgba(168, 85, 247, .08); }
+
 .todo {                        /* contenu encore à compléter */
   border: 1px dashed #f59e0b;
   color: #fbbf24;
